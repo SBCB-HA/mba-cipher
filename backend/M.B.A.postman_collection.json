@@ -1,0 +1,254 @@
+{
+  "info": {
+    "name": "M.B.A Cipher Lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API thực hành chín thuật toán — Java Spring Boot."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Caesar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/caesar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"HELLO\",\n  \"options\": {\n    \"k\": \"3\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Vigenère",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/vigenere",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"HELLO\",\n  \"options\": {\n    \"key\": \"KEY\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Playfair",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/playfair",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"INSTRUMENTS\",\n  \"options\": {\n    \"key\": \"MONARCHY\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Affine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/affine",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"HELLO\",\n  \"options\": {\n    \"a\": \"5\",\n    \"b\": \"8\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hệ mã hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/transposition",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"ATTACK\",\n  \"options\": {\n    \"key\": \"3 1 2\",\n    \"padding\": \"true\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hill",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/hill",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"HI\",\n  \"options\": {\n    \"keyMode\": \"matrix\",\n    \"matrix\": \"3 3;2 5\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DES ECB HEX",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/des",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"0123456789ABCDEF\",\n  \"options\": {\n    \"key\": \"133457799BBCDFF1\",\n    \"keyFormat\": \"HEX\",\n    \"mode\": \"ECB\",\n    \"format\": \"HEX\",\n    \"padding\": \"NoPadding\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "RSA số nguyên",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/rsa",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"ENCRYPT\",\n  \"input\": \"65\",\n  \"options\": {\n    \"rsaMode\": \"number\",\n    \"keySource\": \"primes\",\n    \"p\": \"61\",\n    \"q\": \"53\",\n    \"e\": \"17\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Diffie–Hellman",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/crypto/dh",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"EXCHANGE\",\n  \"input\": \"HELLO\",\n  \"options\": {\n    \"p\": \"23\",\n    \"g\": \"5\",\n    \"a\": \"6\",\n    \"b\": \"15\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Sinh khóa RSA",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/keys/rsa",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Sinh tham số DH",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/keys/dh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}
