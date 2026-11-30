@@ -4,7 +4,7 @@
 
 ## Chạy trên máy hiện tại
 
-Thư mục dự án: `/home/hoanganh/Downloads/mba-cipher`.
+Clone repository và mở terminal tại thư mục dự án.
 
 Mở hai terminal trong thư mục này:
 
@@ -20,7 +20,7 @@ Mở hai terminal trong thư mục này:
 
 Mở **http://127.0.0.1:5173**. Dừng từng terminal bằng `Ctrl+C`.
 
-Yêu cầu: Java 21+, Node.js 22.12+ và Maven 3.9+. Trên máy này Maven đã được đặt trong `.tools/apache-maven-3.9.9`; hai script tự dùng bản này khi không có lệnh `mvn`. Các dependency được cache trong `.cache/`. Lần chạy trên máy mới cần Internet để tải dependency. Không cần cơ sở dữ liệu.
+Yêu cầu: Java 21+, Node.js 22.12+ và Maven 3.9+. Cài Maven và bảo đảm lệnh `mvn` có trong PATH; script cũng hỗ trợ bản Maven tùy chọn tại `.tools/apache-maven-3.9.9`. Lần chạy đầu cần Internet để tải dependency. Không cần cơ sở dữ liệu.
 
 Trong IntelliJ: mở `backend/pom.xml`, chọn JDK 21, chờ Maven tải dependency, rồi chạy `vn.mba.cipher.CipherApplication`. Frontend chạy `npm ci` và `npm run dev` từ thư mục `frontend`.
 
@@ -91,12 +91,13 @@ Phản hồi chứa `algorithm`, `operation`, `result`, `normalizedInput`, `step
 
 ```bash
 cd backend
-../.tools/apache-maven-3.9.9/bin/mvn -Dmaven.repo.local=../.cache/m2 test
-../.tools/apache-maven-3.9.9/bin/mvn -Dmaven.repo.local=../.cache/m2 package
+mvn test
+mvn package
 ```
 
 ```bash
 cd frontend
+npm ci
 npm run build
 ```
 
@@ -120,4 +121,8 @@ Backend đã qua 23 bài JUnit (không lỗi) và bộ kiểm tra HTTP `scripts/
 
 Trong Vercel, import repository GitHub và đặt **Root Directory** là `frontend`. Framework Vite, lệnh build `npm run build`, và thư mục output `dist`.
 
+Backend có Dockerfile tại `backend/Dockerfile`; build từ thư mục `backend` bằng `docker build -t mba-cipher-backend .`.
+
 FE gọi API qua `VITE_API_BASE_URL`. Khi chạy local, để trống biến này để Vite proxy `/api` đến backend tại `127.0.0.1:8080`. Khi deploy, đặt biến này thành URL HTTPS của backend đã host riêng. Backend Spring Boot cần chạy ở host có hỗ trợ Java; cấu hình `SERVER_ADDRESS=0.0.0.0` và `CORS_ALLOWED_ORIGINS=https://<domain-vercel-cua-ban>`. Nếu dùng domain preview, thêm domain preview vào danh sách origin.
+
+Backend chỉ cho phép một lần sinh khóa RSA hoặc tham số DH đồng thời trên mỗi tiến trình; yêu cầu dư nhận HTTP 429. Đây là giới hạn đồng thời, không phải giới hạn tần suất hoặc bảo vệ toàn diện: khi đưa lên Internet cần thêm rate limiting tại reverse proxy và giới hạn tài nguyên trên host.

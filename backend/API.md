@@ -2,7 +2,7 @@
 
 Địa chỉ mặc định: `http://127.0.0.1:8080`.
 
-Khởi động từ thư mục `/home/hoanganh/Downloads/mba-cipher`:
+Khởi động từ thư mục gốc của dự án:
 
 ```bash
 ./run-backend.sh
@@ -18,6 +18,8 @@ Khởi động từ thư mục `/home/hoanganh/Downloads/mba-cipher`:
 | POST | `/api/keys/dh` | Sinh tham số DH 128 bit phục vụ học tập |
 
 Import `M.B.A.postman_collection.json` trong thư mục backend vào Postman. Biến `baseUrl` mặc định trỏ đến cổng 8080.
+
+Hai endpoint sinh khóa dùng chung giới hạn một yêu cầu đồng thời cho mỗi tiến trình. Yêu cầu đến khi đang bận nhận HTTP 429 và header `Retry-After: 5`; có thể thử lại sau. Triển khai công khai vẫn cần rate limiting tại reverse proxy.
 
 ## Cấu trúc yêu cầu
 
@@ -101,7 +103,7 @@ Mảng `steps` trong ví dụ được rút gọn. API giới hạn 100.000 ký 
 ## Kiểm thử HTTP sau khi chạy backend
 
 ```bash
-cd /home/hoanganh/Downloads/mba-cipher
+cd <thu-muc-du-an>
 python3 scripts/smoke_api.py
 ```
 
